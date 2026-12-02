@@ -37,9 +37,9 @@ export default function EventPage({ data, start, res }) {
           </div>
           <h1>{e.name}</h1>
           <div className="stats">
-            <div><b>{counts.registered || 0}</b><span>{e.past ? 'Løpere' : 'Påmeldt'}</span></div>
-            <div><b>{counts.women || 0}</b><span>Kvinner</span></div>
-            <div><b>{counts.men || 0}</b><span>Menn</span></div>
+            <div><b>{e.past ? done.length : counts.registered || 0}</b><span>{e.past ? 'Løpere' : 'Påmeldt'}</span></div>
+            <div><b>{e.past ? done.filter(r => r.gender === 'K').length : counts.women || 0}</b><span>Kvinner</span></div>
+            <div><b>{e.past ? done.filter(r => r.gender === 'M').length : counts.men || 0}</b><span>Menn</span></div>
           </div>
         </div>
         <div className="when"><b>{fmtDate(e.event_date)}</b><span>{e.venue || (data.location && data.location.name)}</span></div>
