@@ -48,7 +48,7 @@ export default async function Info({ params, searchParams }) {
       <a href={arena} target="_blank" rel="noopener"><img className="arena" src={arena} alt={'Arenakart' + (tools.arenarigg.public.name ? ': ' + tools.arenarigg.public.name : '')} /></a></section>}
 
     {lead.length > 0 && <section className="panel"><div className="eyebrow">Aktuelt</div><h2 className="h">Siste nytt</h2>
-      <div className="news">{lead.map(n => <article key={n.id}><time>{NEWS_KIND[n.kind] || 'Aktuelt'} · {fmtDate(n.published_at)}</time><h3><a href={withPv(`/${k}/aktuelt`, preview) + '#s-' + n.id}>{n.title}</a></h3></article>)}</div>
+      <div className="news">{lead.map(n => <article key={n.id}><time>{NEWS_KIND[n.kind] || 'Aktuelt'}, {fmtDate(n.published_at)}</time><h3><a href={withPv(`/${k}/aktuelt`, preview) + '#s-' + n.id}>{n.title}</a></h3></article>)}</div>
       <p><a className="small b" href={withPv(`/${k}/aktuelt`, preview)}>Alle saker →</a></p></section>}
 
     {ct.practical && <section className="panel"><div className="eyebrow">Praktisk info</div><h2 className="h">Før du kommer</h2><p className="body">{ct.practical}</p></section>}

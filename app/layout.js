@@ -2,7 +2,7 @@ import './globals.css';
 
 export const metadata = {
   metadataBase: new URL('https://lopernesmester.no'),
-  title: { default: 'Løpernes Mester', template: '%s · Løpernes Mester' },
+  title: { default: 'Løpernes Mester', template: '%s, Løpernes Mester' },
   description: 'Fem løpsdisipliner i ett løp. Hvem er den mest komplette løperen?',
 };
 
@@ -17,7 +17,7 @@ export default function RootLayout({ children }) {
       <body>
         <header className="top"><a href="/" className="brand"><span>Ultimate Running Championship</span>Løpernes Mester</a><a href="https://urcsports.no" className="toplink">urcsports.no</a></header>
         <main>{children}</main>
-        <footer className="foot">URC · Ultimate Running Championship · <a href="mailto:urcsports@gmail.com">urcsports@gmail.com</a></footer>
+        <footer className="foot">Ultimate Running Championship (URC), <a href="mailto:urcsports@gmail.com">urcsports@gmail.com</a></footer>
       </body>
     </html>
   );

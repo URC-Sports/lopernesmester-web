@@ -12,7 +12,7 @@ export default async function Home() {
     <p className="body">Gate, Sprint, Teknisk, Vertikal og Utfor. Hvem er den mest komplette løperen?</p>
     <div className="list">{list.map(e => <a key={e.slug} href={`/${keyFromSlug(e.slug)}`}>
       <span className={'chip ' + (e.phase === 'pagaende' ? 'live' : 'gold')}>{e.phase === 'pagaende' && <i className="dot" />}{PHASE[e.phase]}</span>
-      <b>{e.name}</b><div className="muted">{fmtDate(e.event_date)}{e.venue ? ' · ' + e.venue : ''}</div></a>)}</div>
+      <b>{e.name}</b><div className="muted">{fmtDate(e.event_date)}{e.venue ? ', ' + e.venue : ''}</div></a>)}</div>
     {!list.length && <p className="muted">Ingen arrangementer publisert ennå.</p>}
   </section>);
 }

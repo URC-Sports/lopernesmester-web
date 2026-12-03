@@ -76,7 +76,7 @@ export default function Live({ slug, preview, k, initial, order, classes, statca
   const nameCell = (r, js) => (<td className="who">
     {done && sc.has(r.runner_id) ? <a href={withPv(`/${k}/deltakere/${r.runner_id}`, preview)}><b>{r.first_name} {r.last_name}</b></a> : <b>{r.first_name} {r.last_name}</b>}
     {r.nickname && <i> «{r.nickname}»</i>}
-    <div className="muted small">{[r.bib != null ? '#' + r.bib : null, r.club, cls === 'alle' && classList.length > 1 ? r.class_label : null].filter(Boolean).join(' · ')}</div>
+    <div className="muted small">{[r.bib != null ? '#' + r.bib : null, r.club, cls === 'alle' && classList.length > 1 ? r.class_label : null].filter(Boolean).join(', ')}</div>
     {js && <div className="jsm">{jerseys(r)}{!r.complete && <span className="muted small"> {r.stages_done}/5</span>}</div>}</td>);
 
   let table;
@@ -115,7 +115,7 @@ export default function Live({ slug, preview, k, initial, order, classes, statca
         : phase === 'pagaende' ? <><span className="chip live"><i className="dot" />Live</span>
           <span className="muted small">Oppdateres automatisk{live.last_result ? `. Siste tid registrert kl. ${new Date(live.last_result).toLocaleTimeString('nb-NO', { timeZone: 'Europe/Oslo' })}` : ''}{err ? '. Mister forbindelsen, prøver igjen …' : ''}</span></>
         : phase === 'kommende' ? <span className="muted">Live-resultatene starter når løpet begynner.</span>
-        : <span className="muted">Endelige resultater · {all.filter(r => r.complete).length} fullførte alle fem etappene</span>}
+        : <span className="muted">Endelige resultater. {all.filter(r => r.complete).length} fullførte alle fem etappene.</span>}
     </div>
     <div className="controls">
       <div className="seg">{[['K', 'Kvinner'], ['M', 'Menn']].map(([g, l]) => <button key={g} className={gender === g ? 'on' : ''} onClick={() => setGender(g)}>{l} <span>{nG(g)}</span></button>)}</div>
@@ -123,7 +123,7 @@ export default function Live({ slug, preview, k, initial, order, classes, statca
         <option value="alle">Alle klasser</option>{classList.map(c => <option key={c.key} value={c.key}>{c.name}</option>)}</select>}
     </div>
     <div className="vtabs">
-      <button className={view === 'total' ? 'on' : ''} onClick={() => setView('total')}><span className="tot">Σ</span>Totalt</button>
+      <button className={view === 'total' ? 'on' : ''} onClick={() => setView('total')}><img className="sic" src="/urc-logo.svg" width={26} height={26} alt="" />Totalt</button>
       {order.map(key => <button key={key} className={view === key ? 'on' : ''} onClick={() => setView(key)}><StageIcon k={key} size={26} />{NAME[key]}</button>)}
     </div>
     {table}
